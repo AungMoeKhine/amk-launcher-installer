@@ -39,11 +39,14 @@ Format your MicroSD card with **FAT32**. Extract the starter kit `AMK_CYD_SD_Car
 ```text
 SD Card Root (FAT32)
 ├── apps/
-│   ├── FlightRadar.bin        <- Live Aircraft Radar Tracker
+│   ├── AMK_Launcher.bin       <- Launcher
+│   ├── Aquarium.bin           <- Digital Virtual Aquarium
+│   ├── FlightRadar.bin        <- Live ADS-B Aircraft Tracking with OpenStreetMap
 │   ├── FlipClock.bin          <- Retro Split-Flap Clock with NTP TimeSync
-│   ├── TouchCalibration.bin   <- Precision Touch Calibration Utility
-│   ├── WeatherStation2.8.bin  <- Full Weather Station (2.8" CYD)
-│   └── WeatherStation3.5.bin  <- High-Resolution Weather Station (3.5" CYD)
+│   ├── TouchCalibration.bin   <- Precision Touchscreen Calibration Tool
+│   ├── WeatherStation2.8.bin  <- Full Weather Station with 7-Day Forecast (2.8" CYD)
+│   ├── WeatherStation3.5.bin  <- High-Resolution Weather Station (3.5" CYD)
+│   └── yoRadio.bin            <- yoRadio Internet Radio
 ├── BMP32X32/                  <- Compact Weather Icons (Root)
 ├── BMP64x64/                  <- High-Res Weather Icons (Root)
 ├── flags/                     <- Country Flags for World Clock (Root)
