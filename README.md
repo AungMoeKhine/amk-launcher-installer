@@ -57,9 +57,15 @@ SD Card Root (FAT32)
 │   ├── WeatherStation2.8.bin  <- Full Weather Station with 7-Day Forecast (2.8" CYD)
 │   ├── WeatherStation3.5.bin  <- High-Resolution Weather Station (3.5" CYD)
 │   └── yoRadio.bin            <- yoRadio Internet Radio
-├── BMP32X32/                  <- Compact Weather Icons (Root)
-├── BMP64x64/                  <- High-Res Weather Icons (Root)
-├── flags/                     <- Country Flags for World Clock (Root)
+├── BMP32X32/                  <- Compact BMP Weather Icons (Root)
+├── BMP64x64/                  <- High-Res BMP Weather Icons (Root)
+├── PNG32x32/                  <- 32x32 PNG Weather Icons (Root)
+├── PNG48x48/                  <- 48x48 PNG Weather Icons (Root)
+├── PNG64x64/                  <- 64x64 PNG Weather Icons (Root)
+├── PNG128x128/                <- 128x128 PNG Weather Icons (Root)
+├── PNG256x256/                <- 256x256 PNG Weather Icons (Root)
+├── flags/                     <- BMP Country Flags for World Clock (Root)
+├── flags_png/                 <- PNG Country Flags for World Clock (Root)
 └── Logo/                      <- AMK System & Splash Logos (Root)
 ```
 
@@ -77,7 +83,7 @@ SD Card Root (FAT32)
 > [!IMPORTANT]
 > **Crucial Asset Placement Rule:**
 > - Application `.bin` files **must** go inside the `/apps/` directory.
-> - Supporting asset folders (`BMP32X32/`, `BMP64x64/`, `flags/`, and `Logo/`) **must be placed directly in the ROOT of the SD card**, NOT inside `/apps/`.
+> - All supporting icon and asset folders (`BMP32X32/`, `BMP64x64/`, `PNG32x32/`, `PNG48x48/`, `PNG64x64/`, `PNG128x128/`, `PNG256x256/`, `flags/`, `flags_png/`, and `Logo/`) **must be placed directly in the ROOT of the SD card**, NOT inside `/apps/`.
 >
 > 📁 **Download Ready-to-Run Starter Kit:** [AMK_CYD_SD_Card_Files.zip](AMK_CYD_SD_Card_Files.zip) *(Direct Download from this Repository)*
 
