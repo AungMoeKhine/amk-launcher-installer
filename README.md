@@ -2,6 +2,7 @@
 
 A powerful, hardware-level multi-boot application launcher for ESP32 Cheap Yellow Displays (CYD) and smart display modules. Flash the launcher once to your board, then load and switch between any Arduino or ESP-IDF `.bin` applications directly from your MicroSD card.
 
+> **Version:** `v2.0.0`  
 > **Developer:** Aung Moe Khine  
 > **Display Library:** `AMK_CYD_Universal_TFT` (Hardware auto-detection & frozen color standard)
 
@@ -32,6 +33,15 @@ A powerful, hardware-level multi-boot application launcher for ESP32 Cheap Yello
 
 ---
 
+## 🚀 Quick Installation (Web Flasher)
+
+1. Connect your **ESP32 CYD** (or supported smart display board) to your computer via USB using **Google Chrome** or **Microsoft Edge** (Web Serial API required).
+2. Open the **Web Installer** page and click **⚡ Install AMK Launcher**.
+3. Select your board's serial port (e.g., `COM4` on Windows or `/dev/ttyUSB0` on Linux/macOS) and wait for flashing to complete.
+4. Prepare a **FAT32-formatted MicroSD card** using the starter kit below and insert it into the display's SD card slot.
+
+---
+
 ## 📁 MicroSD Card Organization & Included Apps
 
 Format your MicroSD card with **FAT32**. Extract the starter kit `AMK_CYD_SD_Card_Files.zip` directly to the root of your MicroSD card:
@@ -53,18 +63,63 @@ SD Card Root (FAT32)
 └── Logo/                      <- AMK System & Splash Logos (Root)
 ```
 
-### 📦 Included Applications:
-1. **✈️ FlightRadar.bin** — Real-time ADS-B aircraft flight tracking on OpenStreetMap with interactive pan & zoom.
-2. **🕰️ FlipClock.bin** — Retro split-flap clock with automatic WiFi NTP time synchronization and multi-city timezone support.
-3. **🎯 TouchCalibration.bin** — Interactive touchscreen hardware calibration & test utility with jitter filter tuning, live drawing test, and permanent NVS flash storage.
-4. **☀️ WeatherStation2.8.bin** — Full-featured weather station with current conditions, 7-day forecast, hourly temperature graph, and astronomical sun/moon tracking (for 2.8" CYD).
-5. **🌤️ WeatherStation3.5.bin** — High-resolution weather station optimized for 3.5" (320x480) CYD displays.
+### 📦 Included Applications
 
-> ⚠️ **Crucial Asset Placement Rule:**
+1. **🚀 AMK_Launcher.bin** — Multi-Boot App Launcher binary for MicroSD updates and recovery.
+2. **🐠 Aquarium.bin** — Digital Virtual Aquarium with animated aquatic life and interactive touch feeding.
+3. **✈️ FlightRadar.bin** — Live ADS-B aircraft flight tracking on OpenStreetMap with interactive pan & zoom.
+4. **🕰️ FlipClock.bin** — Retro split-flap clock with automatic Wi-Fi NTP time synchronization, auto-DST timezones, LDR auto-dimming, and web control panel.
+5. **🎯 TouchCalibration.bin** — Interactive touchscreen hardware calibration & test utility with jitter filter tuning, live drawing test, and permanent NVS flash storage.
+6. **☀️ WeatherStation2.8.bin** — Full-featured weather station with current conditions, 7-day forecast, hourly temperature graph, and astronomical sun/moon tracking (for 2.8" CYD).
+7. **🌤️ WeatherStation3.5.bin** — High-resolution weather station optimized for 3.5" (320x480) CYD displays.
+8. **📻 yoRadio.bin** — yoRadio Internet Radio player with web UI, station playlists, and audio playback support.
+
+> [!IMPORTANT]
+> **Crucial Asset Placement Rule:**
 > - Application `.bin` files **must** go inside the `/apps/` directory.
-> - Supporting asset folders like `BMP32X32/`, `BMP64x64/`, and `flags/` **must be placed directly in the ROOT of the SD card**, NOT inside `/apps/`.
+> - Supporting asset folders (`BMP32X32/`, `BMP64x64/`, `flags/`, and `Logo/`) **must be placed directly in the ROOT of the SD card**, NOT inside `/apps/`.
 >
 > 📁 **Download Ready-to-Run Starter Kit:** [AMK_CYD_SD_Card_Files.zip](AMK_CYD_SD_Card_Files.zip) *(Direct Download from this Repository)*
+
+---
+
+## 📖 How to Use
+
+### 1. Booting & Switching Apps
+- On power-up, the board displays a **5-second boot countdown** and then automatically launches the last active application.
+- **Double-tap the screen** during the countdown to open the **MicroSD App Carousel**.
+- Swipe or tap through available `.bin` files in `/apps/` and tap to flash & boot your chosen app into `app0`.
+
+### 2. Wireless App Upload (Wi-Fi Web Drop)
+1. Tap the **Wi-Fi Web Drop** button inside the launcher menu to start the local Access Point.
+2. Connect your phone or PC to Wi-Fi SSID **`AMK-Launcher-WiFi`**.
+3. Open **`http://192.168.4.1`** in your browser and upload any `.bin` firmware directly to `/apps/`.
+4. Tap **Finish & Return** (or exit AP mode on screen) — the launcher automatically rescans the MicroSD card with a 3-second countdown modal (tap to skip).
+
+### 3. Emergency Recovery
+- If a third-party app hangs, crashes, or hides the boot prompt, **press and hold the `BOOT` button (`GPIO 0`)** while powering on or pressing `RST` to force-boot straight back into the AMK Launcher.
+
+---
+
+## 🧩 Adding Your Own Custom Apps
+
+You can run any compatible ESP32 Arduino or ESP-IDF firmware with the launcher:
+
+1. Ensure your compiled sketch binary fits within the **`app0` slot (`1,728 KB` max)**.
+2. In Arduino IDE, export your compiled binary via **Sketch → Export Compiled Binary** (generates a `.bin` file).
+3. Copy the `.bin` file into `/apps/` on your FAT32 MicroSD card — or upload it wirelessly using **Wi-Fi Web Drop**.
+4. *(Tip)* Run **TouchCalibration.bin** once per resistive-touch board so calibrated coordinates are saved in NVS flash for all apps using `AMK_CYD_Universal_TFT`.
+
+---
+
+## 🖥️ Supported Hardware & Displays
+
+Powered by `AMK_CYD_Universal_TFT` autonomous hardware probing at boot:
+
+- **Screen Sizes:** 2.4", 2.8", 3.2", 3.5", 4.0" SPI CYDs & 4.3", 5.0", 7.0" ESP32-S3 RGB panels
+- **Board Variants:** Micro-USB CYD, USB-C (ESP32-32E), Elecrow, Waveshare, and ESP32-S3 RGB boards
+- **Display Drivers:** `ILI9341`, `ST7789`, `ST7796`, `ST7262`
+- **Touch Controllers:** Resistive (`XPT2046`) and Capacitive (`GT911`, `CST820`, `FT6336U`)
 
 ---
 
