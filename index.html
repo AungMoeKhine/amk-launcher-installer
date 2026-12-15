@@ -270,7 +270,7 @@
       max-width: 260px;
     }
 
-    /* Code block for SD card layout (Matching Image 2) */
+    /* Code block for SD card layout */
     .code-card {
       position: relative;
       background: #090d16;
@@ -527,7 +527,7 @@
       </div>
       <div class="step-item">
         <div class="step-num">3</div>
-        <div>Format MicroSD as <strong>FAT32</strong>. Put <code>.bin</code> files inside <strong><code>/apps/</code></strong>, and place supporting folders (<strong><code>BMP32X32/</code></strong>, <strong><code>BMP64x64/</code></strong>, <strong><code>flags/</code></strong>, and <strong><code>Logo/</code></strong>) directly in the <strong>root directory</strong>.</div>
+        <div>Format MicroSD as <strong>FAT32</strong>. Put <code>.bin</code> files inside <strong><code>/apps/</code></strong>, and place all supporting icon/asset folders (<strong><code>BMP32X32/</code></strong>, <strong><code>BMP64x64/</code></strong>, <strong><code>PNG32x32/</code></strong>–<strong><code>PNG256x256/</code></strong>, <strong><code>flags/</code></strong>, <strong><code>flags_png/</code></strong>, and <strong><code>Logo/</code></strong>) directly in the <strong>root directory</strong>.</div>
       </div>
     </div>
 
@@ -577,9 +577,15 @@
 │   ├── WeatherStation2.8.bin  &lt;- Full Weather Station with 7-Day Forecast (2.8" CYD)
 │   ├── WeatherStation3.5.bin  &lt;- High-Resolution Weather Station (3.5" CYD)
 │   └── yoRadio.bin            &lt;- yoRadio Internet Radio
-├── BMP32X32/                  &lt;- Compact Weather Icons (Root)
-├── BMP64x64/                  &lt;- High-Res Weather Icons (Root)
-├── flags/                     &lt;- Country Flags for World Clock (Root)
+├── BMP32X32/                  &lt;- Compact BMP Weather Icons (Root)
+├── BMP64x64/                  &lt;- High-Res BMP Weather Icons (Root)
+├── PNG32x32/                  &lt;- 32x32 PNG Weather Icons (Root)
+├── PNG48x48/                  &lt;- 48x48 PNG Weather Icons (Root)
+├── PNG64x64/                  &lt;- 64x64 PNG Weather Icons (Root)
+├── PNG128x128/                &lt;- 128x128 PNG Weather Icons (Root)
+├── PNG256x256/                &lt;- 256x256 PNG Weather Icons (Root)
+├── flags/                     &lt;- BMP Country Flags for World Clock (Root)
+├── flags_png/                 &lt;- PNG Country Flags for World Clock (Root)
 └── Logo/                      &lt;- AMK System &amp; Splash Logos (Root)</code></pre>
       </div>
 
@@ -591,7 +597,7 @@
         </div>
         <ul class="rule-list">
           <li><strong>Application Binaries:</strong> All application <code>.bin</code> files must be placed inside the <strong><code>/apps/</code></strong> folder (e.g. <code>/apps/AMK_Launcher.bin</code>, <code>/apps/FlightRadar.bin</code>, <code>/apps/WeatherStation2.8.bin</code>).</li>
-          <li><strong>Supporting Assets:</strong> Folders like <strong><code>/BMP32X32/</code></strong>, <strong><code>/BMP64x64/</code></strong>, <strong><code>/flags/</code></strong>, and <strong><code>/Logo/</code></strong> <strong>MUST be placed directly in the ROOT of the SD card</strong>, NOT inside <code>/apps/</code>!</li>
+          <li><strong>Supporting Assets:</strong> All icon and asset folders (<strong><code>/BMP32X32/</code></strong>, <strong><code>/BMP64x64/</code></strong>, <strong><code>/PNG32x32/</code></strong>, <strong><code>/PNG48x48/</code></strong>, <strong><code>/PNG64x64/</code></strong>, <strong><code>/PNG128x128/</code></strong>, <strong><code>/PNG256x256/</code></strong>, <strong><code>/flags/</code></strong>, <strong><code>/flags_png/</code></strong>, and <strong><code>/Logo/</code></strong>) <strong>MUST be placed directly in the ROOT of the SD card</strong>, NOT inside <code>/apps/</code>!</li>
         </ul>
       </div>
 
