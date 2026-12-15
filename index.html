@@ -527,7 +527,7 @@
       </div>
       <div class="step-item">
         <div class="step-num">3</div>
-        <div>Format MicroSD as <strong>FAT32</strong>. Put <code>.bin</code> files inside <strong><code>/apps/</code></strong>, and place supporting folders (like Weather Station <strong><code>icons/</code></strong> and <strong><code>flags/</code></strong>) directly in the <strong>root directory</strong>.</div>
+        <div>Format MicroSD as <strong>FAT32</strong>. Put <code>.bin</code> files inside <strong><code>/apps/</code></strong>, and place supporting folders (<strong><code>BMP32X32/</code></strong>, <strong><code>BMP64x64/</code></strong>, <strong><code>flags/</code></strong>, and <strong><code>Logo/</code></strong>) directly in the <strong>root directory</strong>.</div>
       </div>
     </div>
 
@@ -551,7 +551,7 @@
       </div>
     </div>
 
-    <!-- Action Box 2: MicroSD Setup Details (Styled exactly like Image 2) -->
+    <!-- Action Box 2: MicroSD Setup Details -->
     <div class="action-box">
       <div class="action-title">Step 2: MicroSD Card App Setup Guide</div>
       <p class="note">Drop any compiled ESP32 Arduino / ESP-IDF <code>.bin</code> into your MicroSD card. No code changes required!</p>
@@ -590,8 +590,8 @@
           <strong>Important SD Card File Placement:</strong>
         </div>
         <ul class="rule-list">
-          <li><strong>Application Binaries:</strong> All application <code>.bin</code> files must be placed inside the <strong><code>/apps/</code></strong> folder (e.g. <code>/apps/FlightRadar.bin</code>, <code>/apps/WeatherStation2.8.bin</code>).</li>
-          <li><strong>Weather Station Supporting Assets:</strong> Folders like <strong><code>/BMP32X32/</code></strong>, <strong><code>/BMP64x64/</code></strong>, and <strong><code>/flags/</code></strong> <strong>MUST be placed directly in the ROOT of the SD card</strong>, NOT inside <code>/apps/</code>!</li>
+          <li><strong>Application Binaries:</strong> All application <code>.bin</code> files must be placed inside the <strong><code>/apps/</code></strong> folder (e.g. <code>/apps/AMK_Launcher.bin</code>, <code>/apps/FlightRadar.bin</code>, <code>/apps/WeatherStation2.8.bin</code>).</li>
+          <li><strong>Supporting Assets:</strong> Folders like <strong><code>/BMP32X32/</code></strong>, <strong><code>/BMP64x64/</code></strong>, <strong><code>/flags/</code></strong>, and <strong><code>/Logo/</code></strong> <strong>MUST be placed directly in the ROOT of the SD card</strong>, NOT inside <code>/apps/</code>!</li>
         </ul>
       </div>
 
@@ -600,24 +600,36 @@
         <div class="showcase-title">📦 Included Ready-to-Run Applications:</div>
         <div class="apps-list">
           <div class="app-item">
+            <span class="app-icon">🚀</span>
+            <div><strong>AMK_Launcher.bin</strong>: Launcher</div>
+          </div>
+          <div class="app-item">
+            <span class="app-icon">🐠</span>
+            <div><strong>Aquarium.bin</strong>: Digital Virtual Aquarium</div>
+          </div>
+          <div class="app-item">
             <span class="app-icon">✈️</span>
-            <div><strong>FlightRadar.bin</strong>: Live ADS-B aircraft radar tracking on OpenStreetMap</div>
+            <div><strong>FlightRadar.bin</strong>: Live ADS-B Aircraft Tracking with OpenStreetMap</div>
           </div>
           <div class="app-item">
             <span class="app-icon">🕰️</span>
-            <div><strong>FlipClock.bin</strong>: Retro split-flap clock with NTP synchronization &amp; timezones</div>
+            <div><strong>FlipClock.bin</strong>: Retro Split-Flap Clock with NTP TimeSync</div>
           </div>
           <div class="app-item">
             <span class="app-icon">🎯</span>
-            <div><strong>TouchCalibration.bin</strong>: Precision touchscreen hardware calibration tool</div>
+            <div><strong>TouchCalibration.bin</strong>: Precision Touchscreen Calibration Tool</div>
           </div>
           <div class="app-item">
             <span class="app-icon">☀️</span>
-            <div><strong>WeatherStation2.8.bin</strong>: Complete weather monitor &amp; 7-day forecast for 2.8" displays</div>
+            <div><strong>WeatherStation2.8.bin</strong>: Full Weather Station with 7-Day Forecast (2.8" CYD)</div>
           </div>
           <div class="app-item">
             <span class="app-icon">🌤️</span>
-            <div><strong>WeatherStation3.5.bin</strong>: High-resolution weather station for 3.5" displays</div>
+            <div><strong>WeatherStation3.5.bin</strong>: High-Resolution Weather Station (3.5" CYD)</div>
+          </div>
+          <div class="app-item">
+            <span class="app-icon">📻</span>
+            <div><strong>yoRadio.bin</strong>: yoRadio Internet Radio</div>
           </div>
         </div>
       </div>
